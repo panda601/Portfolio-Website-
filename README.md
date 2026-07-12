@@ -16,13 +16,27 @@ Welcome to the repository of my professional developer portfolio. This applicati
 
 ---
 
-## 📸 Interface Previews
+## 📸 Interface Gallery
 
-### 🌌 Dark Command Center Mode
-![Dark Command Center Preview](screenshots/dark_preview.png)
+Here are the actual high-resolution screenshots of the rendered website at `1920x1080` resolution:
 
-### 🎛️ Light Holographic HUD Mode
-![Light Holographic HUD Preview](screenshots/light_preview.png)
+| Section | Preview |
+| --- | --- |
+| **🌌 1. Hero** | ![Hero Preview](assets/screenshots/home.png) |
+| **📋 2. About Me** | ![About Preview](assets/screenshots/about.png) |
+| **📊 3. Tech Stack** | ![Tech Stack Preview](assets/screenshots/tech-stack.png) |
+| **💻 4. Projects Showcase** | ![Projects Preview](assets/screenshots/projects.png) |
+| **🎓 5. Certifications Vault** | ![Certifications Preview](assets/screenshots/certificates.png) |
+| **📄 6. Resume Modal** | ![Resume Preview](assets/screenshots/resume.png) |
+| **✉️ 7. Contact Deck** | ![Contact Preview](assets/screenshots/contact.png) |
+| **📟 8. Footer** | ![Footer Preview](assets/screenshots/footer.png) |
+
+### 🚀 Full Page View
+<details>
+<summary>Click to expand full page preview</summary>
+
+![Full Page Screenshot](assets/screenshots/full-page.png)
+</details>
 
 ---
 
