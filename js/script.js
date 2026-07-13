@@ -666,6 +666,16 @@ function initContactForm() {
   const form = document.querySelector(".contact-form");
   if (!form) return;
 
+  // Initialize Supabase Client
+  let supabaseClient = null;
+  if (typeof supabase !== "undefined" && typeof SUPABASE_CONFIG !== "undefined" && SUPABASE_CONFIG.URL && SUPABASE_CONFIG.ANON_KEY) {
+    try {
+      supabaseClient = supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
+    } catch (e) {
+      console.error("Failed to initialize Supabase client:", e);
+    }
+  }
+
   // Initialize EmailJS with Public Key from email_config.js
   if (typeof emailjs !== "undefined" && typeof EMAILJS_CONFIG !== "undefined" && EMAILJS_CONFIG.PUBLIC_KEY && EMAILJS_CONFIG.PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY") {
     emailjs.init({
@@ -886,27 +896,58 @@ function initContactForm() {
         timestamp: new Date().toISOString()
       };
 
-      if (isMockMode) {
-        // Run mock submission simulation so forms work visually without credentials setup
-        console.info("%c[EmailJS Simulation Mode]", "color: #00E5FF; font-weight: bold; font-size: 1.1em;", {
-          message: "Config credentials are placeholders. Simulating API response...",
-          payload: templateParams
-        });
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      } else {
-        // Construct asynchronous sending pipeline
-        const sendPromises = [
-          emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
-        ];
+      // Construct asynchronous sending pipeline
+      const sendPromises = [];
 
-        // Auto-reply validation & inclusion
+      // Save to Supabase
+      if (supabaseClient) {
+        sendPromises.push(
+          supabaseClient
+            .from('contacts')
+            .insert([
+              {
+                name: name,
+                email: email,
+                message: message,
+                browser: clientTelemetry.browser,
+                os: clientTelemetry.os,
+                country: ipDetails.country,
+                ip: ipDetails.ip,
+                page_url: window.location.href
+              }
+            ])
+            .then(({ error }) => {
+              if (error) throw new Error("Supabase insert error: " + error.message);
+              console.log("✓ Message saved to Supabase successfully.");
+            })
+        );
+      } else {
+        console.warn("Supabase client not initialized. Bypassing database save.");
+      }
+
+      // Send via EmailJS if configured
+      if (!isMockMode) {
+        sendPromises.push(
+          emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+        );
+
         if (EMAILJS_CONFIG.AUTO_REPLY_TEMPLATE_ID && EMAILJS_CONFIG.AUTO_REPLY_TEMPLATE_ID !== "YOUR_EMAILJS_AUTO_REPLY_TEMPLATE_ID") {
           sendPromises.push(
             emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.AUTO_REPLY_TEMPLATE_ID, templateParams)
           );
         }
+      } else {
+        console.info("%c[EmailJS Simulation Mode]", "color: #00E5FF; font-weight: bold; font-size: 1.1em;", {
+          message: "Config credentials are placeholders. Simulating API response...",
+          payload: templateParams
+        });
+        if (!supabaseClient) {
+          await new Promise(resolve => setTimeout(resolve, 1500));
+        }
+      }
 
-        // Execute dispatch parallel promises
+      // Execute dispatch parallel promises
+      if (sendPromises.length > 0) {
         await Promise.all(sendPromises);
       }
 
