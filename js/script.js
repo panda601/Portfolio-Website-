@@ -5,9 +5,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Above-the-fold immediately initialized modules
   initPageLoader();
-  initThemeToggle();
   initMobileMenu();
   initStickyNavbar();
   initTypingEffect();
@@ -19,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFloatingDock();
   initCustomCursor();
   initAmbientSynthesizer();
-  initReadingMode();
   initPerformanceMonitor();
   initRecruiterWidget();
   initWidgets();
@@ -71,35 +68,6 @@ function initPageLoader() {
   }, 1000);
 }
 
-/* ==========================================
-   THEME TOGGLE
-   ========================================== */
-function initThemeToggle() {
-  const themeToggleBtn = document.getElementById("theme-toggle-btn");
-  if (!themeToggleBtn) return;
-
-  // Check saved theme or system preference
-  const savedTheme = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  // Set initial theme state
-  if (savedTheme === "light" || (!savedTheme && !prefersDark)) {
-    document.documentElement.setAttribute("data-theme", "light");
-  } else {
-    document.documentElement.setAttribute("data-theme", "dark");
-  }
-
-  themeToggleBtn.addEventListener("click", () => {
-    const currentTheme = document.documentElement.getAttribute("data-theme");
-    let newTheme = "dark";
-    if (currentTheme === "dark") {
-      newTheme = "light";
-    }
-
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-  });
-}
 
 /* ==========================================
    MOBILE MENU
@@ -1331,32 +1299,6 @@ function stopMusicSynth() {
   osc2 = null;
 }
 
-/* ==========================================
-   READING MODE DYNAMIC CONTROLLER
-   ========================================== */
-function initReadingMode() {
-  const readBtn = document.getElementById("reading-mode-toggle-btn");
-  if (!readBtn) return;
-
-  // Global toggle listener key 'r'
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "r" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
-      toggleReadingMode();
-    }
-  });
-
-  readBtn.addEventListener("click", toggleReadingMode);
-}
-
-function toggleReadingMode() {
-  const readBtn = document.getElementById("reading-mode-toggle-btn");
-  document.body.classList.toggle("reading-mode");
-  if (document.body.classList.contains("reading-mode")) {
-    readBtn.style.color = "var(--accent-color)";
-  } else {
-    readBtn.style.color = "";
-  }
-}
 
 /* ==========================================
    PERFORMANCE FRAME MONITOR (FPS & DOM COUNT)
