@@ -64,7 +64,7 @@
     ctx.fill();
 
     // Woodblock horizontal white mist lines slicing the sun
-    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.fillStyle = "rgba(11,16,27,0.72)";
     for (let i = 0; i < bandCount; i++) {
       const y = cy - r * 0.72 + i * (r * 0.19) + Math.sin(shimmerOffset + i) * 1.2;
       const bw = r * (0.28 + seeded(i + 4) * 0.9);
@@ -75,7 +75,7 @@
     ctx.restore();
   }
 
-  function drawBirds(x, y, spread, count, t, color = "#111111") {
+  function drawBirds(x, y, spread, count, t, color = "#9CA8BB") {
     ctx.save();
     ctx.strokeStyle = color;
     ctx.lineCap = "round";
@@ -105,8 +105,8 @@
 
     // Waving vermilion pennant flag
     const wave = Math.sin(t * 4.2) * 4;
-    ctx.fillStyle = "#ff6347";
-    ctx.strokeStyle = "#000000";
+    ctx.fillStyle = "#C9AD7F";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(-2, -102);
@@ -117,7 +117,7 @@
     ctx.stroke();
 
     // Mast
-    ctx.strokeStyle = "#000000";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 3.2;
     ctx.beginPath();
     ctx.moveTo(-2, -104);
@@ -135,7 +135,7 @@
     ctx.fill();
     ctx.stroke();
 
-    ctx.strokeStyle = "#000000";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 1.5;
     for (let i = 1; i <= 5; i++) {
       const f = i / 6;
@@ -167,7 +167,7 @@
     }
 
     // Hull
-    ctx.fillStyle = "#000000";
+    ctx.fillStyle = "#151E2E";
     ctx.beginPath();
     ctx.moveTo(-54, -14);
     ctx.quadraticCurveTo(0, -4, 62, -22);
@@ -190,11 +190,10 @@
   function drawRollingWaves(baseY, t, accentTrailX = null) {
     ctx.save();
     // White crest layer
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, baseY - 22, width, height - baseY + 40);
+    ctx.fillStyle = "#151E2E"; ctx.fillRect(0, baseY - 22, width, height - baseY + 40);
 
     // Light ink contour waves
-    ctx.strokeStyle = "#111111";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 1.6;
     for (let row = 0; row < 4; row++) {
       const ry = baseY - 12 + row * 12;
@@ -208,7 +207,7 @@
     }
 
     // Foreground dark sumi-ink water mass
-    ctx.fillStyle = "#070707";
+    ctx.fillStyle = "#080C15";
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (let x = 0; x <= width + 30; x += 24) {
@@ -233,7 +232,7 @@
     }
 
     if (accentTrailX !== null) {
-      ctx.fillStyle = "rgba(255,99,71,0.72)";
+      ctx.fillStyle = "rgba(201,173,127,0.72)";
       for (let i = 0; i < 6; i++) {
         ctx.fillRect(accentTrailX - 30 + i * 16 + Math.sin(t * 2 + i) * 6, baseY + 12 + i * 5, 28 - i * 2, 2.5);
       }
@@ -256,7 +255,7 @@
       ctx.strokeRect(x, horizonY - bh, bw, bh);
 
       // Horizontal window line shading
-      ctx.strokeStyle = "rgba(0,0,0,0.45)";
+      ctx.strokeStyle = "rgba(156,168,187,0.34)";
       ctx.lineWidth = 0.85;
       for (let wy = horizonY - bh + 8; wy < horizonY - 4; wy += 7) {
         ctx.beginPath();
@@ -278,7 +277,7 @@
     const sunCy = horizonY - sunR * 0.04;
 
     // 1. Giant Vermilion Sun behind mountain valley
-    drawSun(sunCx, sunCy, sunR, "#ff6347", t * 0.8, 7);
+    drawSun(sunCx, sunCy, sunR, "#C9AD7F", t * 0.8, 7);
 
     // 2. Layered Organic Sumi-Ink Mountain Peaks (Left & Right flanking the sun)
     function drawMountainRange(isLeft) {
@@ -295,9 +294,9 @@
 
       // Atmospheric ink wash fill
       const grad = ctx.createLinearGradient(0, horizonY - height * 0.38, 0, horizonY + 12);
-      grad.addColorStop(0, "rgba(62,62,66,0.72)");
-      grad.addColorStop(0.55, "rgba(130,130,136,0.42)");
-      grad.addColorStop(1, "rgba(235,235,238,0.12)");
+      grad.addColorStop(0, "rgba(29,41,61,0.72)");
+      grad.addColorStop(0.55, "rgba(21,30,46,0.42)");
+      grad.addColorStop(1, "rgba(11,16,27,0.12)");
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.moveTo(pts[0][0], horizonY + 12);
@@ -309,7 +308,7 @@
       // Organic angled woodblock hatching strokes following slope
       ctx.save();
       ctx.clip();
-      ctx.strokeStyle = "rgba(18,18,22,0.34)";
+      ctx.strokeStyle = "rgba(156,168,187,0.22)";
       const dir = isLeft ? 1 : -1;
       for (let h = -80; h < width * 0.62; h += 5.5) {
         const sx = isLeft ? h : width - h;
@@ -329,7 +328,7 @@
     drawBirds(width * 0.78, height * 0.34, width * 0.14, 7, t);
 
     // 4. Water band & vermilion sun reflection
-    ctx.fillStyle = "#fbfbfb";
+    ctx.fillStyle = "#0E1524";
     ctx.fillRect(0, horizonY, width, height - horizonY);
 
     // Crisp horizontal reflection shimmer lines with organic taper
@@ -338,12 +337,12 @@
       const ry = horizonY + 7 + f * (height * 0.21);
       const rw = sunR * (1.35 - f * 0.78) + Math.sin(t * 1.8 + i * 1.4) * 16;
       const offsetX = Math.sin(t * 1.1 + i * 0.9) * 10;
-      ctx.fillStyle = i % 2 === 0 ? "rgba(255,99,71,0.74)" : "rgba(255,99,71,0.36)";
+      ctx.fillStyle = i % 2 === 0 ? "rgba(201,173,127,0.74)" : "rgba(201,173,127,0.36)";
       ctx.fillRect(sunCx - rw * 0.5 + offsetX, ry, rw, 1.8 + f * 3.1);
     }
 
     // Ink horizontal water lines
-    ctx.strokeStyle = "rgba(0,0,0,0.46)";
+    ctx.strokeStyle = "rgba(156,168,187,0.34)";
     for (let i = 0; i < 20; i++) {
       const y = horizonY + 6 + i * ((height * 0.21) / 20);
       const lx = seeded(i * 6.3) * width * 0.38;
@@ -356,7 +355,7 @@
     }
 
     // 5. Rocky dark headlands on left & right edges with subtle pine tops
-    ctx.fillStyle = "#111111";
+    ctx.fillStyle = "#9CA8BB";
     ctx.beginPath();
     ctx.moveTo(0, horizonY + 42);
     ctx.quadraticCurveTo(width * 0.06, horizonY - 26, width * 0.145, horizonY + 42);
@@ -383,7 +382,7 @@
 
     // 6. Dark foreground sumi-ink shore
     const shoreY = height * 0.88;
-    ctx.fillStyle = "#080808";
+    ctx.fillStyle = "#080C15";
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (let x = 0; x <= width + 30; x += 28) {
@@ -395,7 +394,7 @@
     ctx.fill();
 
     // Scattered ink pebbles/droplets
-    ctx.fillStyle = "#111111";
+    ctx.fillStyle = "#9CA8BB";
     for (let i = 0; i < 26; i++) {
       const px = width * (0.08 + seeded(i * 8.1) * 0.84);
       const py = shoreY - 11 + seeded(i * 3.5) * 24;
@@ -421,8 +420,8 @@
     ctx.translate(sunCx - sunR * 0.08, sunCy - sunR * 0.34);
     ctx.rotate(-0.18 + Math.sin(t * 0.7) * 0.09);
     const beamGrad = ctx.createLinearGradient(0, 0, -width * 0.65, -height * 0.2);
-    beamGrad.addColorStop(0, "rgba(255,99,71,0.34)");
-    beamGrad.addColorStop(1, "rgba(255,99,71,0)");
+    beamGrad.addColorStop(0, "rgba(201,173,127,0.34)");
+    beamGrad.addColorStop(1, "rgba(201,173,127,0)");
     ctx.fillStyle = beamGrad;
     ctx.beginPath();
     ctx.moveTo(0, -14);
@@ -433,7 +432,7 @@
     ctx.fill();
     ctx.restore();
 
-    drawSun(sunCx, sunCy, sunR, "#ff6347", t * 0.7, 9);
+    drawSun(sunCx, sunCy, sunR, "#C9AD7F", t * 0.7, 9);
     drawSkyline(horizonY + 8, 0, width, 12, 0.9);
 
     // Striped Woodblock Lighthouse
@@ -461,7 +460,7 @@
     for (let s = 0; s < stripeCount; s++) {
       if (s % 2 === 0) {
         const sy = lhTop + lhH * 0.22 + (s * lhH * 0.78) / stripeCount;
-        ctx.fillStyle = "#e84a31";
+        ctx.fillStyle = "#BFA172";
         ctx.fillRect(lhX - baseW, sy, baseW * 2, (lhH * 0.78) / stripeCount + 1);
       }
     }
@@ -470,7 +469,7 @@
     ctx.fillRect(lhX + topW * 0.14, lhTop, baseW * 0.6, lhH);
     ctx.restore();
 
-    ctx.strokeStyle = "#000000";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 2.6;
     ctx.stroke();
 
@@ -489,7 +488,7 @@
     ctx.beginPath();
     ctx.arc(lhX, galY - 12, 13, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "#ff6347";
+    ctx.strokeStyle = "#C9AD7F";
     ctx.lineWidth = 4;
     ctx.stroke();
 
@@ -514,13 +513,13 @@
     const sunCx = width * 0.74;
     const sunCy = height * 0.44;
 
-    drawSun(sunCx, sunCy, sunR, "#ff6347", t * 0.85, 8);
+    drawSun(sunCx, sunCy, sunR, "#C9AD7F", t * 0.85, 8);
     drawBirds(sunCx - 20, sunCy - sunR * 0.35, sunR * 1.2, 6, t);
     drawSkyline(horizonY - 16, width * 0.42, width * 1.02, 42, 0.96);
 
     // Viaduct deck & pillars
     const deckY = horizonY - 6;
-    ctx.fillStyle = "#0e0e0e";
+    ctx.fillStyle = "#0E1524";
     ctx.fillRect(width * 0.36, deckY, width * 0.7, 12);
     for (let px = width * 0.38; px < width; px += 52) {
       ctx.fillRect(px, deckY + 12, 16, 36);
@@ -533,14 +532,13 @@
     for (let c = 0; c < 4; c++) {
       const cx = trainStart + c * (carW + 6);
       const cy = deckY - carH - 2;
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "#000000";
+      ctx.fillStyle = "#151E2E"; ctx.strokeStyle = "#C9AD7F";
       ctx.lineWidth = 2.4;
       ctx.fillRect(cx, cy, carW, carH);
       ctx.strokeRect(cx, cy, carW, carH);
 
       // Vermilion express stripe
-      ctx.fillStyle = "#ff6347";
+      ctx.fillStyle = "#C9AD7F";
       ctx.fillRect(cx + 2, cy + 26, carW - 4, 10);
 
       // Dark windows
@@ -565,12 +563,12 @@
     ctx.save();
     ctx.beginPath();
     ctx.arc(gx, gy, gr, 0, Math.PI * 2);
-    ctx.fillStyle = "#ff6347";
+    ctx.fillStyle = "#C9AD7F";
     ctx.fill();
     ctx.clip();
 
     // Stylized organic ink landmass continents (Eurasia + India + Australia)
-    ctx.fillStyle = "#111111";
+    ctx.fillStyle = "#9CA8BB";
     ctx.beginPath();
     ctx.moveTo(gx - gr * 0.88, gy - gr * 0.18);
     ctx.bezierCurveTo(gx - gr * 0.72, gy - gr * 0.65, gx - gr * 0.2, gy - gr * 0.92, gx + gr * 0.35, gy - gr * 0.78);
@@ -603,7 +601,7 @@
     }
     ctx.restore();
 
-    ctx.strokeStyle = "#000000";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.arc(gx, gy, gr, 0, Math.PI * 2);
@@ -619,7 +617,7 @@
       [gx - gr * 0.68, gy + gr * 0.48],
     ];
     targets.forEach(([tx, ty]) => {
-      ctx.strokeStyle = "#000000";
+      ctx.strokeStyle = "#9CA8BB";
       ctx.lineWidth = 3.2;
       ctx.beginPath();
       ctx.moveTo(hubX, hubY);
@@ -630,8 +628,7 @@
       ctx.lineWidth = 1.3;
       ctx.stroke();
 
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "#000000";
+      ctx.fillStyle = "#151E2E"; ctx.strokeStyle = "#C9AD7F";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.arc(tx, ty, 5, 0, Math.PI * 2);
@@ -640,7 +637,7 @@
     });
 
     // Hub dot
-    ctx.fillStyle = "#ff6347";
+    ctx.fillStyle = "#C9AD7F";
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -657,8 +654,7 @@
     ctx.fillStyle = "#0f0f0f";
     ctx.fillRect(-38, -11, 24, 22);
     ctx.fillRect(14, -11, 24, 22);
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#000000";
+    ctx.fillStyle = "#151E2E"; ctx.strokeStyle = "#C9AD7F";
     ctx.lineWidth = 2;
     ctx.fillRect(-10, -14, 20, 28);
     ctx.strokeRect(-10, -14, 20, 28);
@@ -671,7 +667,7 @@
 
   // ---------- SCENE 5: WORK #1 — DARK MAGENTA COMIC ----------
   function drawWorkComicScene(t) {
-    ctx.fillStyle = "#0b0a0d";
+    ctx.fillStyle = "#0B101B";
     ctx.fillRect(0, 0, width, height);
 
     // Jagged electric magenta & white wave corner splatter (right side)
@@ -686,12 +682,12 @@
       ctx.lineTo(jx, y);
     }
     ctx.closePath();
-    ctx.fillStyle = "#ed0077";
+    ctx.fillStyle = "#C9AD7F";
     ctx.fill();
 
     // Inner dark serrated wave lines
     for (let l = 0; l < 12; l++) {
-      ctx.strokeStyle = l % 3 === 0 ? "#ed0077" : "rgba(255,255,255,0.28)";
+      ctx.strokeStyle = l % 3 === 0 ? "#C9AD7F" : "rgba(255,255,255,0.28)";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       for (let y = 0; y <= height; y += 16) {
@@ -709,7 +705,7 @@
     for (let i = 0; i < steps; i++) {
       const fx = width * (0.52 + (i % 2 === 0 ? 0 : 0.068) + i * 0.025);
       const fy = height * (0.87 - i * 0.118);
-      const col = i % 2 === 0 ? "#ed0077" : "#7c7c85";
+      const col = i % 2 === 0 ? "#C9AD7F" : "#7c7c85";
       ctx.save();
       ctx.translate(fx, fy);
       ctx.rotate(i % 2 === 0 ? -0.18 : 0.1);
@@ -723,7 +719,7 @@
       ctx.ellipse(2, 26, 11, 14, 0, 0, Math.PI * 2);
       ctx.fill();
       // Tread cuts
-      ctx.strokeStyle = "#0b0a0d";
+      ctx.strokeStyle = "#0B101B";
       ctx.lineWidth = 2.4;
       for (let g = -32; g <= 34; g += 8) {
         ctx.beginPath();
@@ -737,18 +733,18 @@
 
   // ---------- SCENE 6: WORK #2 — IVORY STOREFRONT ----------
   function drawWorkIvoryScene() {
-    ctx.fillStyle = "#fffaf4";
+    ctx.fillStyle = "#151E2E";
     ctx.fillRect(0, 0, width, height);
 
     // Comic-panel border frame
     const pad = Math.min(28, width * 0.028);
-    ctx.strokeStyle = "#162026";
+    ctx.strokeStyle = "#151E2E";
     ctx.lineWidth = Math.max(8, pad * 0.65);
     ctx.strokeRect(pad * 0.5, pad * 0.5, width - pad, height - pad);
 
     // Subtle ground hatching
     const groundY = height * 0.84;
-    ctx.strokeStyle = "rgba(83,16,28,0.22)";
+    ctx.strokeStyle = "rgba(201,173,127,0.22)";
     ctx.lineWidth = 1.2;
     for (let i = 0; i < 42; i++) {
       const gx = width * (0.28 + seeded(i * 4.1) * 0.68);
@@ -766,11 +762,11 @@
     const sy = groundY - sh;
 
     // Shadow backdrop brick block
-    ctx.fillStyle = "rgba(147,23,39,0.08)";
+    ctx.fillStyle = "rgba(201,173,127,0.08)";
     ctx.fillRect(sx - 34, sy + 28, sw + 68, sh - 28);
 
     // Main burgundy body
-    ctx.fillStyle = "#53101c";
+    ctx.fillStyle = "#1D293D";
     ctx.strokeStyle = "#1f080c";
     ctx.lineWidth = 3;
     ctx.fillRect(sx, sy + sh * 0.28, sw, sh * 0.72);
@@ -782,7 +778,7 @@
     for (let i = 0; i < stripes; i++) {
       const aw = (sw + 18) / stripes;
       const ax = sx - 9 + i * aw;
-      ctx.fillStyle = i % 2 === 0 ? "#a91d2f" : "#fffaf4";
+      ctx.fillStyle = i % 2 === 0 ? "#C9AD7F" : "#151E2E";
       ctx.fillRect(ax, sy + sh * 0.12, aw + 1, awningH);
       ctx.beginPath();
       ctx.arc(ax + aw * 0.5, sy + sh * 0.28, aw * 0.5, 0, Math.PI);
@@ -790,18 +786,18 @@
     }
 
     // Fascia signboard
-    ctx.fillStyle = "#6c1322";
+    ctx.fillStyle = "#151E2E";
     ctx.fillRect(sx, sy + sh * 0.29, sw, sh * 0.14);
-    ctx.strokeStyle = "#f2c179";
+    ctx.strokeStyle = "#F5F3EE";
     ctx.lineWidth = 1.6;
     ctx.strokeRect(sx + 10, sy + sh * 0.305, sw - 20, sh * 0.11);
 
-    ctx.fillStyle = "#fffaf4";
+    ctx.fillStyle = "#151E2E";
     ctx.font = `italic 600 ${Math.round(sw * 0.068)}px "Fraunces", Georgia, serif`;
     ctx.textAlign = "center";
     ctx.fillText("Student Portal", sx + sw * 0.5, sy + sh * 0.368);
     ctx.font = `600 ${Math.round(sw * 0.024)}px "DM Sans", sans-serif`;
-    ctx.fillStyle = "#f2c179";
+    ctx.fillStyle = "#F5F3EE";
     ctx.fillText("SALESFORCE ONBOARDING", sx + sw * 0.5, sy + sh * 0.402);
 
     // Open double doors with ivory checkered floor hint
@@ -809,7 +805,7 @@
     const dh = sh * 0.44;
     const dx = sx + (sw - dw) * 0.5;
     const dy = groundY - dh;
-    ctx.fillStyle = "#fffaf4";
+    ctx.fillStyle = "#151E2E";
     ctx.fillRect(dx, dy, dw, dh);
     ctx.strokeStyle = "#1f080c";
     ctx.lineWidth = 2.5;
@@ -821,7 +817,7 @@
 
     // Arched side windows
     [sx + sw * 0.18, sx + sw * 0.82].forEach((wx) => {
-      ctx.fillStyle = "#fff3e6";
+      ctx.fillStyle = "#0B101B";
       ctx.beginPath();
       ctx.arc(wx, dy + dh * 0.38, sw * 0.11, Math.PI, 0);
       ctx.lineTo(wx + sw * 0.11, dy + dh * 0.72);
@@ -833,22 +829,22 @@
 
     // Potted crimson shrub accents
     [sx - 12, sx + sw + 12].forEach((px) => {
-      ctx.fillStyle = "#931727";
+      ctx.fillStyle = "#C9AD7F";
       ctx.beginPath();
       ctx.arc(px, groundY - 46, 26, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#53101c";
+      ctx.fillStyle = "#1D293D";
       ctx.fillRect(px - 22, groundY - 30, 44, 30);
     });
   }
 
   // ---------- SCENE 7: WORK #3 — PANORAMIC OFFICE & MONITORS ----------
   function drawWorkOfficeScene(t) {
-    ctx.fillStyle = "#f5f6f0";
+    ctx.fillStyle = "#0F1726";
     ctx.fillRect(0, 0, width, height);
 
     // Panoramic window cerulean sun
-    drawSun(width * 0.76, height * 0.34, Math.min(width * 0.11, height * 0.16), "#5dbbe0", t * 0.5, 5);
+    drawSun(width * 0.76, height * 0.34, Math.min(width * 0.11, height * 0.16), "#C9AD7F", t * 0.5, 5);
 
     // Distant cerulean skyline silhouette
     const deskY = height * 0.74;
@@ -857,14 +853,14 @@
     while (bx < width) {
       const bw = 28 + seeded(90 + i * 2.1) * 48;
       const bh = height * (0.18 + seeded(90 + i * 5.7) * 0.34);
-      ctx.fillStyle = i % 2 === 0 ? "rgba(110,180,204,0.36)" : "rgba(9,103,141,0.22)";
+      ctx.fillStyle = i % 2 === 0 ? "rgba(156,168,187,0.36)" : "rgba(201,173,127,0.22)";
       ctx.fillRect(bx, deskY - bh, bw, bh);
       bx += bw + 6;
       i++;
     }
 
     // Window mullions (positioned clear of masthead nav links)
-    ctx.strokeStyle = "#15232a";
+    ctx.strokeStyle = "#1D293D";
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.moveTo(width * 0.028, 0);
@@ -874,8 +870,8 @@
     ctx.stroke();
 
     // Long desk plane
-    ctx.fillStyle = "#fdfdf9";
-    ctx.strokeStyle = "#15232a";
+    ctx.fillStyle = "#151E2E";
+    ctx.strokeStyle = "#1D293D";
     ctx.lineWidth = 2.5;
     ctx.fillRect(0, deskY - 24, width, height - deskY + 40);
     ctx.beginPath();
@@ -895,12 +891,12 @@
     for (let m = 0; m < monCount; m++) {
       const mx = startX + m * (monW + gap);
       // Monitor stand
-      ctx.fillStyle = "#15232a";
+      ctx.fillStyle = "#1D293D";
       ctx.fillRect(mx + monW * 0.44, monY + monH, monW * 0.12, 22);
       ctx.fillRect(mx + monW * 0.34, monY + monH + 20, monW * 0.32, 6);
 
       // Monitor bezel
-      ctx.fillStyle = "#15232a";
+      ctx.fillStyle = "#1D293D";
       ctx.fillRect(mx - 6, monY - 6, monW + 12, monH + 12);
 
       // Render loaded screenshot or crisp cerulean fallback UI
@@ -910,7 +906,7 @@
       } else {
         ctx.fillStyle = m === 1 ? "#09678d" : "#eef4f6";
         ctx.fillRect(mx, monY, monW, monH);
-        ctx.fillStyle = m === 1 ? "#ffffff" : "#15232a";
+        ctx.fillStyle = m === 1 ? "#ffffff" : "#1D293D";
         ctx.fillRect(mx + 14, monY + 14, monW * 0.45, 8);
         ctx.fillRect(mx + 14, monY + 32, monW * 0.72, 6);
       }
@@ -928,8 +924,8 @@
     // Soft distant ink mountain silhouette
     const ridgeY = height * 0.62;
     const grad = ctx.createLinearGradient(0, height * 0.14, 0, height * 0.85);
-    grad.addColorStop(0, "rgba(110,110,114,0.34)");
-    grad.addColorStop(1, "rgba(210,210,214,0.08)");
+    grad.addColorStop(0, "rgba(29,41,61,0.34)");
+    grad.addColorStop(1, "rgba(15,23,38,0.08)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(width * 0.25, height);
@@ -946,7 +942,7 @@
       const x = width * px;
       const topY = height * topR;
       const botY = height * botR;
-      ctx.fillStyle = "#2b2b2e";
+      ctx.fillStyle = "#1D293D";
       ctx.beginPath();
       ctx.moveTo(x, topY);
       ctx.lineTo(x + (botY - topY) * 0.14, botY);
@@ -958,7 +954,7 @@
     drawBirds(width * 0.56, height * 0.22, width * 0.18, 8, t);
 
     // Sweeping rocky slope descending left-to-right
-    ctx.fillStyle = "#f2f2f2";
+    ctx.fillStyle = "#151E2E";
     ctx.strokeStyle = "#161616";
     ctx.lineWidth = 2.6;
     ctx.beginPath();
@@ -984,7 +980,7 @@
     ctx.fill();
 
     // Body cloak
-    ctx.fillStyle = "#222225";
+    ctx.fillStyle = "#9CA8BB";
     ctx.beginPath();
     ctx.moveTo(-18, -54);
     ctx.lineTo(14, -52);
@@ -1005,8 +1001,8 @@
     ctx.stroke();
 
     // Iconic Conical Hat
-    ctx.fillStyle = "#3a3a3d";
-    ctx.strokeStyle = "#0e0e0e";
+    ctx.fillStyle = "#C9AD7F";
+    ctx.strokeStyle = "#0E1524";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(-36, -64);
@@ -1019,15 +1015,15 @@
     // Glowing Vermilion Lantern Badge
     const glowR = 38 + Math.sin(t * 2.8) * 5;
     const g = ctx.createRadialGradient(0, -4, 4, 0, -4, glowR);
-    g.addColorStop(0, "rgba(255,99,71,0.72)");
-    g.addColorStop(1, "rgba(255,99,71,0)");
+    g.addColorStop(0, "rgba(201,173,127,0.72)");
+    g.addColorStop(1, "rgba(201,173,127,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(0, -4, glowR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#ff6347";
-    ctx.strokeStyle = "#111111";
+    ctx.fillStyle = "#C9AD7F";
+    ctx.strokeStyle = "#9CA8BB";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(-22, -16, 44, 24, 6);
@@ -1044,7 +1040,7 @@
     const horizonY = height * 0.78;
     const cx = width * 0.74;
     const cy = height * 0.44;
-    drawSun(cx, cy, Math.min(width * 0.14, height * 0.22), "#ff6347", t * 0.65, 6);
+    drawSun(cx, cy, Math.min(width * 0.14, height * 0.22), "#C9AD7F", t * 0.65, 6);
 
     // Connected developer community node constellation around the sun
     const pts = [];
@@ -1053,7 +1049,7 @@
       const rad = Math.min(width * 0.19, height * 0.3) + (i % 2 === 0 ? 12 : -18);
       pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
     }
-    ctx.strokeStyle = "rgba(0,0,0,0.45)";
+    ctx.strokeStyle = "rgba(156,168,187,0.34)";
     ctx.lineWidth = 1.4;
     for (let i = 0; i < pts.length; i++) {
       const next = pts[(i + 1) % pts.length];
@@ -1063,8 +1059,7 @@
       ctx.stroke();
     }
     pts.forEach(([px, py]) => {
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "#000000";
+      ctx.fillStyle = "#151E2E"; ctx.strokeStyle = "#C9AD7F";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(px, py, 6, 0, Math.PI * 2);

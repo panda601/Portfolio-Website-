@@ -10,12 +10,13 @@
   --comic: "Comic Neue", var(--sans);
   --racing: "Racing Sans One", var(--sans);
 
-  --orange: #ff6347; /* signature tomato vermilion */
-  --ink: #000000;
-  --paper: #ffffff;
-  --paper-warm: #fffaf4;
-  --paper-stone: #f5f6f0;
-  --paper-muted: #525252;
+  --orange: #C9AD7F;
+  /* signature tomato vermilion */
+  --ink: #F5F3EE;
+  --paper: #0B101B;
+  --paper-warm: #151E2E;
+  --paper-stone: #0F1726;
+  --paper-muted: #9CA8BB;
   --margin: clamp(20px, 4vw, 88px);
 
   /* Live theme variables mutated by scroll chapter */
@@ -26,32 +27,34 @@
 
 /* Chapter color shifts */
 body[data-chapter="work1"] {
-  --bg: #0b0a0d;
+  --bg: #0B101B;
   --type: #ffffff;
-  --accent: #ed0077;
+  --accent: #C9AD7F;
 }
 
 body[data-chapter="work2"] {
-  --bg: #fffaf4;
-  --type: #53101c;
-  --accent: #931727;
+  --bg: #151E2E;
+  --type: #F5F3EE;
+  --accent: #C9AD7F;
 }
 
 body[data-chapter="work3"] {
-  --bg: #f5f6f0;
-  --type: #15232a;
-  --accent: #09678d;
+  --bg: #0F1726;
+  --type: #F5F3EE;
+  --accent: #C9AD7F;
 }
 
 /* Base Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
-  background: var(--bg);
+  background: radial-gradient(circle at 52% 28%, #151E2E 0%, #0B101B 70%);
   color: var(--type);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -60,7 +63,7 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: radial-gradient(circle at 52% 28%, #151E2E 0%, #0B101B 70%);
   color: var(--type);
   overflow-x: clip;
   line-height: 1.4;
@@ -69,7 +72,7 @@ body {
 
 ::selection {
   background: var(--accent, var(--orange));
-  color: #000000;
+  color: #F5F3EE;
 }
 
 a {
@@ -105,7 +108,7 @@ img {
   left: 16px;
   z-index: 950;
   padding: 10px 16px;
-  background: #000000;
+  background: #151E2E;
   color: #ffffff;
   font-weight: 600;
   font-size: 14px;
@@ -125,7 +128,7 @@ img {
   z-index: 40;
   pointer-events: none;
   opacity: 0.045;
-  mix-blend-mode: multiply;
+  mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
@@ -213,7 +216,8 @@ body[data-chapter="work1"] .paper-grain {
 .reel {
   position: relative;
   width: 100%;
-  height: 1200vh; /* Smooth, generous pacing across all 10 chapters */
+  height: 1200vh;
+  /* Smooth, generous pacing across all 10 chapters */
 }
 
 .scroll-anchor {
@@ -232,7 +236,7 @@ body[data-chapter="work1"] .paper-grain {
   height: 100dvh;
   overflow: clip;
   isolation: isolate;
-  background: var(--bg);
+  background: radial-gradient(circle at 52% 28%, #151E2E 0%, #0B101B 70%);
   transition: background-color 0.45s ease;
 }
 
@@ -276,9 +280,8 @@ body[data-chapter="work1"] .paper-grain {
   font-family: var(--serif);
   font-variation-settings: "opsz" 125, "SOFT" 0, "WONK" 1;
   font-weight: 640;
-  line-height: 0.98;
-  letter-spacing: -0.042em;
-  word-spacing: 0.05em;
+  line-height: 0.96;
+  letter-spacing: -0.064em;
   color: var(--type);
 }
 
@@ -301,20 +304,19 @@ body[data-chapter="work1"] .paper-grain {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 49%;
+  bottom: 43%;
   text-align: center;
   padding-inline: var(--margin);
 }
 
 .hero-name {
-  font-size: clamp(48px, min(9.8vw, 16.5vh), 144px);
-  letter-spacing: -0.042em;
-  word-spacing: 0.06em;
-  line-height: 0.96;
+  font-size: clamp(50px, min(10.6vw, 17.5vh), 152px);
+  letter-spacing: -0.065em;
+  line-height: 0.94;
 }
 
 .hero-name em {
-  color: #000000;
+  color: #F5F3EE;
   font-weight: 560;
   margin-left: 0.04em;
 }
@@ -325,17 +327,16 @@ body[data-chapter="work1"] .paper-grain {
   font-size: clamp(16px, min(1.75vw, 3.2vh), 30px);
   font-weight: 610;
   letter-spacing: -0.03em;
-  color: #050505;
+  color: #9CA8BB;
 }
 
 .hero-sub i {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 650;
+  font-weight: 600;
   font-size: 1.08em;
   color: var(--orange);
-  padding-inline: 4px;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.92);
+  padding-inline: 2px;
 }
 
 .cue {
@@ -368,7 +369,7 @@ body[data-chapter="work1"] .paper-grain {
 .mouse-wheel {
   width: 2px;
   height: 5px;
-  background: #ffffff;
+  background: #151E2E;
   border-radius: 2px;
 }
 
@@ -387,8 +388,7 @@ body[data-chapter="work1"] .paper-grain {
 .bio h2,
 .personal h2 {
   font-size: clamp(40px, min(5.4vw, 8.6vh), 76px);
-  letter-spacing: -0.038em;
-  word-spacing: 0.06em;
+  letter-spacing: -0.056em;
   margin-bottom: clamp(12px, 2vh, 22px);
 }
 
@@ -398,13 +398,13 @@ body[data-chapter="work1"] .paper-grain {
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.015em;
-  color: #141414;
+  color: #9CA8BB;
   max-width: 44ch;
 }
 
 .narrate-sub {
   margin-top: 12px;
-  color: #2b2b2b;
+  color: #9CA8BB;
 }
 
 .eyebrow {
@@ -426,7 +426,7 @@ body[data-chapter="work1"] .paper-grain {
   position: relative;
   display: inline-block;
   padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(21, 30, 46, 0.9);
   font-family: var(--sans);
   font-size: clamp(15px, 1.15vw, 18px);
   font-weight: 650;
@@ -466,21 +466,21 @@ body[data-chapter="work1"] .paper-grain {
   font-size: clamp(20px, 1.8vw, 28px);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: #000000;
+  color: #F5F3EE;
   margin-bottom: 4px;
 }
 
 .journey-meta {
   font-size: clamp(14px, 1.05vw, 17px);
   font-weight: 500;
-  color: #363636;
+  color: #C9AD7F;
   margin-bottom: 10px;
 }
 
 .journey-desc {
   font-size: clamp(14px, 1.02vw, 16px);
   line-height: 1.5;
-  color: #202020;
+  color: #9CA8BB;
   max-width: 44ch;
 }
 
@@ -493,8 +493,8 @@ body[data-chapter="work1"] .paper-grain {
 .step-dot {
   width: 34px;
   height: 30px;
-  border: 1.5px solid #000000;
-  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(201, 173, 127, 0.5);
+  background: rgba(21, 30, 46, 0.85);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -503,7 +503,7 @@ body[data-chapter="work1"] .paper-grain {
 
 .step-dot.is-active,
 .step-dot:hover {
-  background: #000000;
+  background: #151E2E;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -515,7 +515,7 @@ body[data-chapter="work1"] .paper-grain {
   display: grid;
   gap: 8px;
   font-size: clamp(13.5px, 1vw, 15.5px);
-  color: #1c1c1c;
+  color: #9CA8BB;
 }
 
 .community-list li {
@@ -551,7 +551,7 @@ body[data-chapter="work1"] .paper-grain {
   line-height: 0.9;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #ed0077;
+  color: #C9AD7F;
   transform: rotate(-3deg);
   margin-bottom: 18px;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
@@ -562,7 +562,7 @@ body[data-chapter="work1"] .paper-grain {
   height: 0;
   border-left: 14px solid transparent;
   border-right: 10px solid transparent;
-  border-bottom: 14px solid #ffffff;
+  border-bottom: 14px solid #151E2E;
   margin-left: 34px;
   margin-bottom: -2px;
   transform: rotate(-10deg);
@@ -571,11 +571,11 @@ body[data-chapter="work1"] .paper-grain {
 .comic-bubble {
   display: inline-block;
   max-width: 370px;
-  background: #ffffff;
-  color: #0b0a0d;
-  border: 2px solid #000000;
+  background: #151E2E;
+  color: #0B101B;
+  border: 2px solid rgba(201, 173, 127, 0.5);
   padding: 16px 22px;
-  box-shadow: 5px 5px 0 #ed0077;
+  box-shadow: 5px 5px 0 #C9AD7F;
   transform: rotate(-1.5deg);
   font-family: var(--comic);
   font-weight: 700;
@@ -611,7 +611,7 @@ body[data-chapter="work1"] .paper-grain {
 .work-ivory .studio-title,
 .work-ivory .narrate,
 .work-ivory .u-link {
-  color: #53101c;
+  color: #F5F3EE;
 }
 
 .work-office-copy {
@@ -626,7 +626,7 @@ body[data-chapter="work1"] .paper-grain {
 
 .work-office-copy .narrate {
   margin-inline: auto;
-  color: #15232a;
+  color: #F5F3EE;
 }
 
 .work-office-copy .work-links {
@@ -636,7 +636,7 @@ body[data-chapter="work1"] .paper-grain {
 
 .work-cerulean .studio-title,
 .work-cerulean .u-link {
-  color: #15232a;
+  color: #F5F3EE;
 }
 
 /* ---------------------------------------------------------
@@ -652,9 +652,9 @@ body[data-chapter="work1"] .paper-grain {
 
 .award-card {
   position: relative;
-  background: #ffffff;
-  color: #080808;
-  border: 2.4px solid #000000;
+  background: #151E2E;
+  color: #F5F3EE;
+  border: 2.4px solid rgba(201, 173, 127, 0.5);
   padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 36px) clamp(20px, 2.6vw, 30px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
   transform: rotate(-1.1deg);
@@ -668,9 +668,9 @@ body[data-chapter="work1"] .paper-grain {
   top: 52%;
   width: 24px;
   height: 24px;
-  background: #ffffff;
-  border-top: 2.4px solid #000000;
-  border-right: 2.4px solid #000000;
+  background: #151E2E;
+  border-top: 2.4px solid rgba(201, 173, 127, 0.5);
+  border-right: 2.4px solid rgba(201, 173, 127, 0.5);
   transform: translateY(-50%) rotate(45deg);
 }
 
@@ -686,7 +686,7 @@ body[data-chapter="work1"] .paper-grain {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #202020;
+  color: #9CA8BB;
   white-space: nowrap;
 }
 
@@ -711,14 +711,14 @@ body[data-chapter="work1"] .paper-grain {
   font-weight: 660;
   letter-spacing: -0.052em;
   line-height: 1.02;
-  color: #080808;
+  color: #F5F3EE;
 }
 
 .award-issuer {
   margin-top: 6px;
   font-size: 14px;
   font-weight: 500;
-  color: #444444;
+  color: #9CA8BB;
 }
 
 /* Jagged Black Brush-Stroke Ribbon */
@@ -726,15 +726,13 @@ body[data-chapter="work1"] .paper-grain {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #000000;
+  background: #151E2E;
   color: #ffffff;
   margin: 18px calc(-1 * clamp(22px, 3vw, 36px));
   padding: 10px clamp(22px, 3vw, 36px);
-  clip-path: polygon(
-    0% 8%, 4% 0%, 96% 4%, 100% 0%,
-    98% 28%, 100% 52%, 97% 78%, 100% 96%,
-    94% 92%, 6% 100%, 0% 92%, 2% 62%, 0% 34%
-  );
+  clip-path: polygon(0% 8%, 4% 0%, 96% 4%, 100% 0%,
+      98% 28%, 100% 52%, 97% 78%, 100% 96%,
+      94% 92%, 6% 100%, 0% 92%, 2% 62%, 0% 34%);
 }
 
 .ribbon-badge {
@@ -757,7 +755,7 @@ body[data-chapter="work1"] .paper-grain {
 .award-note {
   font-size: clamp(13.5px, 1.02vw, 15.5px);
   line-height: 1.5;
-  color: #262626;
+  color: #9CA8BB;
   margin-bottom: 18px;
 }
 
@@ -766,7 +764,7 @@ body[data-chapter="work1"] .paper-grain {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 1px solid rgba(201, 173, 127, 0.2);
   padding-top: 12px;
 }
 
@@ -781,7 +779,7 @@ body[data-chapter="work1"] .paper-grain {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #555555;
+  color: #9CA8BB;
 }
 
 /* ---------------------------------------------------------
@@ -791,7 +789,7 @@ body[data-chapter="work1"] .paper-grain {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 48%;
+  bottom: 43%;
   text-align: center;
   padding-inline: var(--margin);
 }
@@ -808,7 +806,7 @@ body[data-chapter="work1"] .paper-grain {
   font-size: clamp(20px, 2.5vw, 38px);
   font-weight: 500;
   letter-spacing: -0.03em;
-  color: #000000;
+  color: #F5F3EE;
   transition: color 0.25s ease;
 }
 
@@ -828,7 +826,7 @@ body[data-chapter="work1"] .paper-grain {
   margin-top: 18px;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(0, 0, 0, 0.6);
+  color: #9CA8BB;
   letter-spacing: 0.01em;
 }
 
@@ -858,9 +856,9 @@ body[data-chapter="work1"] .paper-grain {
   bottom: 0;
   width: min(560px, 100vw);
   z-index: 310;
-  background: #ffffff;
-  color: #0b0a0d;
-  border-left: 2.5px solid #000000;
+  background: #151E2E;
+  color: #0B101B;
+  border-left: 2.5px solid rgba(201, 173, 127, 0.5);
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
@@ -881,12 +879,12 @@ body[data-chapter="work1"] .paper-grain {
   justify-content: space-between;
   align-items: flex-start;
   padding: 26px 32px 20px;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-bottom: 1.5px solid rgba(201, 173, 127, 0.22);
 }
 
 .drawer-head h2 {
   font-size: clamp(32px, 3.2vw, 44px);
-  color: #000000;
+  color: #F5F3EE;
 }
 
 .drawer-head h2 em {
@@ -896,9 +894,9 @@ body[data-chapter="work1"] .paper-grain {
 .drawer-close {
   width: 40px;
   height: 40px;
-  border: 1.5px solid #000000;
-  background: #ffffff;
-  color: #000000;
+  border: 1.5px solid rgba(201, 173, 127, 0.5);
+  background: #151E2E;
+  color: #F5F3EE;
   font-size: 24px;
   line-height: 1;
   display: grid;
@@ -908,7 +906,7 @@ body[data-chapter="work1"] .paper-grain {
 }
 
 .drawer-close:hover {
-  background: #000000;
+  background: #151E2E;
   color: #ffffff;
 }
 
@@ -930,7 +928,7 @@ body[data-chapter="work1"] .paper-grain {
   height: 76px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #000000;
+  border: 2px solid rgba(201, 173, 127, 0.5);
   flex-shrink: 0;
 }
 
@@ -942,19 +940,19 @@ body[data-chapter="work1"] .paper-grain {
 
 .drawer-profile-row p {
   font-size: 14px;
-  color: #333333;
+  color: #9CA8BB;
 }
 
 .drawer-profile-row .meta-line {
   font-size: 12.5px;
-  color: #555555;
+  color: #9CA8BB;
   margin-top: 4px;
 }
 
 .drawer-lead {
   font-size: 15.5px;
   line-height: 1.6;
-  color: #1f1f1f;
+  color: #9CA8BB;
   margin-bottom: 22px;
 }
 
@@ -966,10 +964,10 @@ body[data-chapter="work1"] .paper-grain {
 }
 
 .drawer-stats div {
-  border: 1.5px solid #000000;
+  border: 1.5px solid rgba(201, 173, 127, 0.5);
   padding: 14px 12px;
   text-align: center;
-  background: #fffaf4;
+  background: #151E2E;
 }
 
 .drawer-stats strong {
@@ -995,7 +993,7 @@ body[data-chapter="work1"] .paper-grain {
   letter-spacing: -0.03em;
   margin: 26px 0 12px;
   padding-bottom: 6px;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1.5px solid rgba(201, 173, 127, 0.2);
 }
 
 .drawer-list-card {
@@ -1004,10 +1002,10 @@ body[data-chapter="work1"] .paper-grain {
   gap: 14px;
 }
 
-.drawer-list-card > div {
+.drawer-list-card>div {
   border: 1.5px solid rgba(0, 0, 0, 0.16);
   padding: 16px;
-  background: #fafafa;
+  background: #151E2E;
 }
 
 .drawer-list-card strong {
@@ -1019,7 +1017,7 @@ body[data-chapter="work1"] .paper-grain {
 .drawer-list-card p {
   font-size: 13.5px;
   line-height: 1.5;
-  color: #3d3d3d;
+  color: #9CA8BB;
 }
 
 /* FAQ Accordion */
@@ -1031,7 +1029,7 @@ body[data-chapter="work1"] .paper-grain {
 .faq-row {
   border: 1.5px solid rgba(0, 0, 0, 0.18);
   padding: 14px 16px;
-  background: #ffffff;
+  background: #151E2E;
 }
 
 .faq-row summary {
@@ -1059,7 +1057,7 @@ body[data-chapter="work1"] .paper-grain {
   margin-top: 10px;
   font-size: 14px;
   line-height: 1.55;
-  color: #383838;
+  color: #9CA8BB;
 }
 
 /* Toolbar, Inputs & Chips */
@@ -1072,9 +1070,9 @@ body[data-chapter="work1"] .paper-grain {
 .ink-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid #000000;
-  background: #ffffff;
-  color: #000000;
+  border: 1.5px solid rgba(201, 173, 127, 0.5);
+  background: #151E2E;
+  color: #F5F3EE;
   font-family: var(--sans);
   font-size: 14.5px;
   outline: none;
@@ -1095,8 +1093,8 @@ body[data-chapter="work1"] .paper-grain {
 .ink-chip {
   padding: 6px 12px;
   border: 1.5px solid rgba(0, 0, 0, 0.25);
-  background: #ffffff;
-  color: #000000;
+  background: #151E2E;
+  color: #F5F3EE;
   font-size: 12.5px;
   font-weight: 650;
   transition: all 0.18s ease;
@@ -1104,15 +1102,15 @@ body[data-chapter="work1"] .paper-grain {
 
 .ink-chip:hover,
 .ink-chip.is-active {
-  background: #000000;
-  border-color: #000000;
+  background: #151E2E;
+  border-color: #F5F3EE;
   color: #ffffff;
 }
 
 .ink-chip.is-solid {
   background: var(--orange);
   border-color: var(--orange);
-  color: #000000;
+  color: #F5F3EE;
 }
 
 /* Skills & Certs Grids */
@@ -1125,9 +1123,9 @@ body[data-chapter="work1"] .paper-grain {
 
 .skill-card,
 .cert-tile {
-  border: 1.5px solid #000000;
+  border: 1.5px solid rgba(201, 173, 127, 0.5);
   padding: 18px;
-  background: #ffffff;
+  background: #151E2E;
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.08);
 }
 
@@ -1148,7 +1146,7 @@ body[data-chapter="work1"] .paper-grain {
   font-size: 12.5px;
   font-weight: 550;
   padding: 4px 10px;
-  background: #f5f5f5;
+  background: #0B101B;
   border: 1px solid rgba(0, 0, 0, 0.14);
 }
 
@@ -1172,7 +1170,7 @@ body[data-chapter="work1"] .paper-grain {
 
 .cert-tile p {
   font-size: 13px;
-  color: #444444;
+  color: #9CA8BB;
   margin-top: 4px;
 }
 
@@ -1180,10 +1178,10 @@ body[data-chapter="work1"] .paper-grain {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(201, 173, 127, 0.18);
   padding-top: 10px;
   font-size: 12px;
-  color: #555555;
+  color: #9CA8BB;
 }
 
 /* Project Case Study Drawer Content */
@@ -1191,7 +1189,7 @@ body[data-chapter="work1"] .paper-grain {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 2px solid #000000;
+  border: 2px solid rgba(201, 173, 127, 0.5);
   margin-bottom: 20px;
   box-shadow: 5px 5px 0 var(--orange);
 }
@@ -1202,10 +1200,10 @@ body[data-chapter="work1"] .paper-grain {
   gap: 12px 24px;
   font-size: 13px;
   font-weight: 600;
-  color: #333333;
+  color: #9CA8BB;
   padding-bottom: 14px;
   margin-bottom: 16px;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1.5px solid rgba(201, 173, 127, 0.2);
 }
 
 .proj-list {
@@ -1214,7 +1212,7 @@ body[data-chapter="work1"] .paper-grain {
   gap: 6px;
   font-size: 14px;
   line-height: 1.5;
-  color: #262626;
+  color: #9CA8BB;
 }
 
 /* Contact Drawer */
@@ -1228,7 +1226,7 @@ body[data-chapter="work1"] .paper-grain {
 .contact-quick-meta div {
   border: 1.5px solid rgba(0, 0, 0, 0.16);
   padding: 10px 12px;
-  background: #fafafa;
+  background: #151E2E;
 }
 
 .contact-quick-meta span {
@@ -1268,12 +1266,12 @@ body[data-chapter="work1"] .paper-grain {
 .ink-submit {
   width: 100%;
   padding: 14px 20px;
-  background: #000000;
+  background: #151E2E;
   color: #ffffff;
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 700;
-  border: 2px solid #000000;
+  border: 2px solid rgba(201, 173, 127, 0.5);
   box-shadow: 4px 4px 0 var(--orange);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
@@ -1307,9 +1305,9 @@ body[data-chapter="work1"] .paper-grain {
 .lightbox-card {
   width: min(920px, 100%);
   max-height: 92vh;
-  background: #ffffff;
-  color: #000000;
-  border: 2.5px solid #000000;
+  background: #151E2E;
+  color: #F5F3EE;
+  border: 2.5px solid rgba(201, 173, 127, 0.5);
   box-shadow: 8px 8px 0 var(--orange);
   display: flex;
   flex-direction: column;
@@ -1327,7 +1325,7 @@ body[data-chapter="work1"] .paper-grain {
   align-items: center;
   gap: 16px;
   padding: 16px 22px;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-bottom: 1.5px solid rgba(201, 173, 127, 0.22);
 }
 
 .lightbox-head h3 {
@@ -1341,14 +1339,14 @@ body[data-chapter="work1"] .paper-grain {
   display: grid;
   place-items: center;
   overflow: auto;
-  background: #f4f4f4;
+  background: #151E2E;
 }
 
 .lightbox-frame img {
   max-height: 70vh;
   width: auto;
   object-fit: contain;
-  border: 1.5px solid #000000;
+  border: 1.5px solid rgba(201, 173, 127, 0.5);
 }
 
 .pdf-controls {
@@ -1378,9 +1376,9 @@ body[data-chapter="work1"] .paper-grain {
   bottom: 24px;
   z-index: 500;
   transform: translate(-50%, 140%);
-  background: #000000;
+  background: #151E2E;
   color: #ffffff;
-  border: 2px solid #000000;
+  border: 2px solid rgba(201, 173, 127, 0.5);
   box-shadow: 4px 4px 0 var(--orange);
   padding: 12px 20px;
   font-size: 14px;

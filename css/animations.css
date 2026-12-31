@@ -45,16 +45,25 @@
   }
 }
 
+@keyframes ambient-glow {
+  0%, 100% {
+    background-position: 50% 25%;
+  }
+  50% {
+    background-position: 56% 35%;
+  }
+}
+
 /* Brush-stroke intro preloader */
 .ink-intro {
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: #ffffff;
-  color: #000000;
+  background: #0B101B;
+  color: #F5F3EE;
   display: grid;
   place-items: center;
-  transition: opacity 0.32s ease-out, visibility 0.32s ease-out;
+  transition: opacity 0.34s ease-out, visibility 0.34s ease-out;
   animation: uncover-page 0.35s ease-out 5s forwards;
 }
 
@@ -117,9 +126,30 @@
   transform: scaleX(0.58);
 }
 
-/* Frame smooth entry/exit */
+/* Frame smooth entry/exit & subtle ambient gradient movement */
+.stage {
+  background-size: 160% 160%;
+  animation: ambient-glow 16s ease-in-out infinite;
+}
+
 .frame {
-  transition: opacity 0.22s linear, transform 0.22s linear;
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 0.65, 0.3, 1);
+}
+
+.u-link,
+.visit,
+.contact-email,
+.brand-mark {
+  transition: color 0.24s ease, transform 0.24s ease, opacity 0.24s ease;
+}
+
+.brand-link:hover .brand-mark {
+  transform: scale(1.03);
+}
+
+.visit:hover {
+  transform: rotate(-0.6deg) translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
 /* Reduced motion support */
@@ -127,6 +157,7 @@
   .ink-intro,
   .brand-mark-intro,
   .mouse-wheel,
+  .stage,
   .frame,
   .drawer,
   .drawer-backdrop,
