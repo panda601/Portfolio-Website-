@@ -1,257 +1,144 @@
-/* 
- * Rahul Kumar Roy - Premium Portfolio Website
- * Animations Stylesheet (animations.css)
- */
+/* =========================================================
+   Animations — Brush Wipe Preloader, Underlines & Micro-motion
+   Matches the editorial sumi-ink & vermilion reference system
+   ========================================================= */
 
-/* ==========================================
-   KEYFRAME ANIMATIONS
-   ========================================== */
-
-/* Spinner Rotation */
-@keyframes spin {
+@keyframes brush-signature {
   0% {
-    transform: rotate(0deg);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    opacity: 0.25;
+    transform: scale(0.96);
+  }
+  55% {
+    clip-path: polygon(0 0, 68% 0, 56% 100%, 0 100%);
+    opacity: 1;
   }
   100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes uncover-page {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes wheel-pulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(6px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes btn-spin {
+  to {
     transform: rotate(360deg);
   }
 }
 
-/* Floating Shapes effect */
-@keyframes float {
-  0% {
-    transform: translate(0, 0) scale(1) rotate(0deg);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1) rotate(120deg);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.95) rotate(240deg);
-  }
-  100% {
-    transform: translate(0, 0) scale(1) rotate(360deg);
-  }
+/* Brush-stroke intro preloader */
+.ink-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #ffffff;
+  color: #000000;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.32s ease-out, visibility 0.32s ease-out;
+  animation: uncover-page 0.35s ease-out 5s forwards;
 }
 
-/* Avatar Border Morphing */
-@keyframes morphing {
-  0% {
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  }
-  25% {
-    border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
-  }
-  50% {
-    border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
-  }
-  75% {
-    border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
-  }
-  100% {
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  }
-}
-
-/* Cursor Blink for Typing animation */
-@keyframes blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Ripple Click Animation scale */
-@keyframes ripple-effect {
-  0% {
-    width: 0;
-    height: 0;
-    opacity: 0.5;
-  }
-  100% {
-    width: 500px;
-    height: 500px;
-    opacity: 0;
-  }
-}
-
-/* Accent Pulsing (eg. for glowing dots) */
-@keyframes pulse-glow {
-  0% {
-    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(0, 229, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0);
-  }
-}
-
-/* Scroll Indicators bounce */
-@keyframes scroll-bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-8px);
-  }
-  60% {
-    transform: translateY(-4px);
-  }
-}
-
-/* ==========================================
-   TRANSITION CLASSES & EFFECTS
-   ========================================== */
-
-/* Scroll Reveal Base */
-.reveal {
+.ink-intro.is-done {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
-              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
+.brand-mark-intro {
+  width: clamp(86px, 9.5vw, 128px);
+  height: auto;
+  animation: brush-signature 0.42s cubic-bezier(0.22, 0.65, 0.3, 1) both;
 }
 
-/* Fade In Directionals */
-.reveal-fade {
-  opacity: 0;
-  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
+/* Mouse pill scroll cue */
+.mouse-wheel {
+  animation: wheel-pulse 1.9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
 }
 
-.reveal-fade.revealed {
-  opacity: 1;
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
-              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.reveal-left.revealed {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(50px);
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
-              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.reveal-right.revealed {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* Card Hover Accent Glows */
-.hover-glow {
-  position: relative;
-}
-
-.hover-glow::after {
-  content: '';
+/* Nav link hover underline: grows left -> right */
+.mast nav a::after {
+  content: "";
   position: absolute;
-  top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: -1;
+  bottom: 6px;
+  height: 2px;
+  background: var(--accent, var(--orange));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 0.65, 0.3, 1), background-color 0.35s ease;
 }
 
-.hover-glow:hover::after {
-  opacity: 1;
+.mast nav a:hover::after,
+.mast nav a:focus-visible::after,
+.mast nav a.is-current::after {
+  transform: scaleX(1);
 }
 
-/* Ripple effect span */
-.ripple {
+/* Action & project links: underline starts full and compresses on hover */
+.u-link::after,
+.visit::after {
+  content: "";
   position: absolute;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  animation: ripple-effect 0.6s linear;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: var(--accent, var(--orange));
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 0.65, 0.3, 1), background-color 0.35s ease;
 }
 
-/* Page loader spinner animation */
-.loader-spinner {
-  animation: spin 1s linear infinite;
+.u-link:hover::after,
+.u-link:focus-visible::after,
+.visit:hover::after,
+.visit:focus-visible::after {
+  transform: scaleX(0.58);
 }
 
-/* ==========================================
-   PREMIUM GRAPHICS ANIMATION PRESETS
-   ========================================== */
+/* Frame smooth entry/exit */
+.frame {
+  transition: opacity 0.22s linear, transform 0.22s linear;
+}
 
-/* Shimmer Loading placeholders */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ink-intro,
+  .brand-mark-intro,
+  .mouse-wheel,
+  .frame,
+  .drawer,
+  .drawer-backdrop,
+  .lightbox,
+  .mast nav a::after,
+  .u-link::after,
+  .visit::after {
+    animation: none !important;
+    transition: none !important;
   }
-  100% {
-    background-position: 200% 0;
-  }
-}
 
-.shimmer {
-  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-/* Floating Technology Icons bounce loops */
-@keyframes tech-float-1 {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(6deg); }
-  100% { transform: translateY(0px) rotate(0deg); }
-}
-
-@keyframes tech-float-2 {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(15px) rotate(-8deg); }
-  100% { transform: translateY(0px) rotate(0deg); }
-}
-
-@keyframes tech-float-3 {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(-4deg); }
-  100% { transform: translateY(0px) rotate(0deg); }
-}
-
-.float-icon-1 { animation: tech-float-1 5s ease-in-out infinite; }
-.float-icon-2 { animation: tech-float-2 6s ease-in-out infinite 1s; }
-.float-icon-3 { animation: tech-float-3 7s ease-in-out infinite 0.5s; }
-
-/* Aurora radial background pulse shifts */
-@keyframes aurora-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+  .ink-intro {
+    display: none;
   }
 }
-
-.aurora-bg {
-  background: radial-gradient(circle at 20% 30%, rgba(0, 229, 255, 0.15) 0%, transparent 40%),
-              radial-gradient(circle at 80% 70%, rgba(124, 58, 237, 0.15) 0%, transparent 45%);
-  background-size: 200% 200%;
-  animation: aurora-shift 15s ease infinite alternate;
-}
-
